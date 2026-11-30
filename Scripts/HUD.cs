@@ -13,16 +13,20 @@ public partial class HUD : CanvasLayer
     private Control _intro = null!, _overlay = null!;
     private Label _overlayTitle = null!, _overlayDetail = null!;
     private Button _overlayButton = null!, _pauseButton = null!, _soundButton = null!;
+    private ProgressBar _bossBar = null!;
     private readonly Label[] _lifeIcons = new Label[3];
     private bool _overlayIsPause = true;
 
     public override void _Ready()
     {
         Layer = 10;
+        ProcessMode = ProcessModeEnum.Always;   // os botões precisam funcionar com o jogo pausado
         BuildTopBar();
+        BuildBossBar();
         BuildIntro();
         BuildOverlay();
         SetSound(true);
+        HideBossBar();
     }
 
     private static Label MakeLabel(string text, int size, Color color) => new()
@@ -111,6 +115,23 @@ public partial class HUD : CanvasLayer
         _soundButton.CustomMinimumSize = new Vector2(88, 38);
         _soundButton.Pressed += () => SoundPressed?.Invoke();
         bar.AddChild(_soundButton);
+    }
+
+    private void BuildBossBar()
+    {
+        _bossBar = new ProgressBar
+        {
+            AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0f, AnchorBottom = 0f,
+            OffsetLeft = -135, OffsetRight = 135, OffsetTop = 82, OffsetBottom = 90,
+            ShowPercentage = false,
+            MaxValue = 100, Value = 100,
+            Visible = false,
+        };
+        var bg = new StyleBoxFlat { BgColor = new Color("#402e50"), CornerRadiusTopLeft = 2, CornerRadiusTopRight = 2, CornerRadiusBottomLeft = 2, CornerRadiusBottomRight = 2 };
+        var fill = new StyleBoxFlat { BgColor = new Color("#f78d9a"), CornerRadiusTopLeft = 2, CornerRadiusTopRight = 2, CornerRadiusBottomLeft = 2, CornerRadiusBottomRight = 2 };
+        _bossBar.AddThemeStyleboxOverride("background", bg);
+        _bossBar.AddThemeStyleboxOverride("fill", fill);
+        AddChild(_bossBar);
     }
 
     private void BuildIntro()
@@ -213,6 +234,15 @@ public partial class HUD : CanvasLayer
     {
         if (_soundButton != null) _soundButton.Text = on ? "Som on" : "Som off";
     }
+
+    public void ShowBossBar(float hp, float maxHp)
+    {
+        _bossBar.Visible = true;
+        _bossBar.MaxValue = Mathf.Max(1, maxHp);
+        _bossBar.Value = hp;
+    }
+
+    public void HideBossBar() => _bossBar.Visible = false;
 
     public void ShowWave(string text)
     {
