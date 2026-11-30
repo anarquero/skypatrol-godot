@@ -1,0 +1,28 @@
+; Engine configuration file.
+; Demo Godot 4.7.2 / C# — porte do arcade web "Sky Patrol" (云上巡航).
+
+config_version=5
+
+[application]
+
+config/name="Sky Patrol (Demo)"
+config/description="Porte em Godot/C# do arcade web 云上巡航 — Sky Patrol."
+run/main_scene="res://Scenes/Main.tscn"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="SkyPatrol"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.067, 0.114, 0.216, 1)

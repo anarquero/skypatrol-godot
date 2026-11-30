@@ -1,0 +1,12 @@
+# Godot 4+
+.godot/
+.godot/imported/
+.mono/
+bin/
+obj/
+*.user
+*.sln
+*.csproj.old
+export.cfg
+export_presets.cfg
+.DS_Store
