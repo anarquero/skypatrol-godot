@@ -17,6 +17,7 @@ public partial class Sfx : Node
     public override void _Ready()
     {
         Instance = this;
+        ProcessMode = ProcessModeEnum.Always;   // som dos botões funciona com o jogo pausado
         _rng.Randomize();
         // 12 vozes polifônicas: tiros curtos e muitos ao mesmo tempo.
         for (int i = 0; i < 12; i++)
@@ -45,7 +46,7 @@ public partial class Sfx : Node
         for (int i = 0; i < frames; i++)
         {
             float t = (float)i / frames;
-            // mesmo decaimento do original: volume * 0.001^t — cai exponencial até ~0.
+            // mesmo decaimento do original: volume * 0.001^t
             float env = volume * Mathf.Pow(0.001f, t);
             float freq = from * Mathf.Pow(to / from, t);   // exponentialRamp
             phase += freq / SampleRate;
